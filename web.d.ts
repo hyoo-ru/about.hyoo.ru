@@ -4467,10 +4467,10 @@ declare namespace $ {
 		,
 		ReturnType< $mol_expander['title'] >
 	>
-	type $mol_expander__Content_hyoo_about_4 = $mol_type_enforce<
-		ReturnType< $hyoo_about['CTO_text'] >
+	type $mol_expander__content_hyoo_about_4 = $mol_type_enforce<
+		readonly(any)[]
 		,
-		ReturnType< $mol_expander['Content'] >
+		ReturnType< $mol_expander['content'] >
 	>
 	type $mol_text__text_hyoo_about_5 = $mol_type_enforce<
 		string
@@ -4482,10 +4482,10 @@ declare namespace $ {
 		,
 		ReturnType< $mol_expander['title'] >
 	>
-	type $mol_expander__Content_hyoo_about_7 = $mol_type_enforce<
-		ReturnType< $hyoo_about['Student_text'] >
+	type $mol_expander__content_hyoo_about_7 = $mol_type_enforce<
+		readonly(any)[]
 		,
-		ReturnType< $mol_expander['Content'] >
+		ReturnType< $mol_expander['content'] >
 	>
 	type $mol_text__text_hyoo_about_8 = $mol_type_enforce<
 		string
@@ -4497,10 +4497,10 @@ declare namespace $ {
 		,
 		ReturnType< $mol_expander['title'] >
 	>
-	type $mol_expander__Content_hyoo_about_10 = $mol_type_enforce<
-		ReturnType< $hyoo_about['Senior_text'] >
+	type $mol_expander__content_hyoo_about_10 = $mol_type_enforce<
+		readonly(any)[]
 		,
-		ReturnType< $mol_expander['Content'] >
+		ReturnType< $mol_expander['content'] >
 	>
 	type $mol_list__rows_hyoo_about_11 = $mol_type_enforce<
 		readonly(any)[]

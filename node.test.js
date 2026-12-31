@@ -10444,7 +10444,7 @@ var $;
 		CTO(){
 			const obj = new this.$.$mol_expander();
 			(obj.title) = () => ("Техническому директору");
-			(obj.Content) = () => ((this.CTO_text()));
+			(obj.content) = () => ([(this.CTO_text())]);
 			return obj;
 		}
 		Student_text(){
@@ -10455,7 +10455,7 @@ var $;
 		Student(){
 			const obj = new this.$.$mol_expander();
 			(obj.title) = () => ("Новичку");
-			(obj.Content) = () => ((this.Student_text()));
+			(obj.content) = () => ([(this.Student_text())]);
 			return obj;
 		}
 		Senior_text(){
@@ -10466,7 +10466,7 @@ var $;
 		Senior(){
 			const obj = new this.$.$mol_expander();
 			(obj.title) = () => ("Сеньору");
-			(obj.Content) = () => ((this.Senior_text()));
+			(obj.content) = () => ([(this.Senior_text())]);
 			return obj;
 		}
 		Content(){
