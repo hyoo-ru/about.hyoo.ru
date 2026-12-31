@@ -10481,7 +10481,7 @@ var $;
 		}
 		Page(){
 			const obj = new this.$.$mol_page();
-			(obj.title) = () => ("ТехноГильдия");
+			(obj.title) = () => ("ТехноГильдия ГиперДев");
 			(obj.tools) = () => ([(this.Sources())]);
 			(obj.body) = () => ([(this.Content())]);
 			return obj;
