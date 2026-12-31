@@ -3,6 +3,7 @@ $hyoo_about $mol_view sub /
 		title \ТехноГильдия ГиперДев
 		tools /
 			<= Sources $mol_link_source
+				uri \https://github.com/hyoo-ru/about.hyoo.ru
 		body /
 			<= Content $mol_list rows /
 				<= Text1 $mol_text
