@@ -1,6 +1,6 @@
 $hyoo_about $mol_view sub /
 	<= Page $mol_page
-		title \ТехноГильдия
+		title \ТехноГильдия ГиперДев
 		tools /
 			<= Sources $mol_link_source
 		body /
