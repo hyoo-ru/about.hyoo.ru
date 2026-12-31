@@ -4538,72 +4538,77 @@ declare namespace $ {
 
 declare namespace $ {
 
-	type $mol_text__text_hyoo_about_1 = $mol_type_enforce<
+	type $mol_link_source__uri_hyoo_about_1 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_link_source['uri'] >
+	>
+	type $mol_text__text_hyoo_about_2 = $mol_type_enforce<
 		ReturnType< $hyoo_about['text1'] >
 		,
 		ReturnType< $mol_text['text'] >
 	>
-	type $mol_text__text_hyoo_about_2 = $mol_type_enforce<
+	type $mol_text__text_hyoo_about_3 = $mol_type_enforce<
 		ReturnType< $hyoo_about['text2'] >
 		,
 		ReturnType< $mol_text['text'] >
 	>
-	type $mol_expander__title_hyoo_about_3 = $mol_type_enforce<
+	type $mol_expander__title_hyoo_about_4 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_expander['title'] >
 	>
-	type $mol_expander__content_hyoo_about_4 = $mol_type_enforce<
+	type $mol_expander__content_hyoo_about_5 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_expander['content'] >
 	>
-	type $mol_text__text_hyoo_about_5 = $mol_type_enforce<
+	type $mol_text__text_hyoo_about_6 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_text['text'] >
 	>
-	type $mol_expander__title_hyoo_about_6 = $mol_type_enforce<
+	type $mol_expander__title_hyoo_about_7 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_expander['title'] >
 	>
-	type $mol_expander__content_hyoo_about_7 = $mol_type_enforce<
+	type $mol_expander__content_hyoo_about_8 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_expander['content'] >
 	>
-	type $mol_text__text_hyoo_about_8 = $mol_type_enforce<
+	type $mol_text__text_hyoo_about_9 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_text['text'] >
 	>
-	type $mol_expander__title_hyoo_about_9 = $mol_type_enforce<
+	type $mol_expander__title_hyoo_about_10 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_expander['title'] >
 	>
-	type $mol_expander__content_hyoo_about_10 = $mol_type_enforce<
+	type $mol_expander__content_hyoo_about_11 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_expander['content'] >
 	>
-	type $mol_list__rows_hyoo_about_11 = $mol_type_enforce<
+	type $mol_list__rows_hyoo_about_12 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_list['rows'] >
 	>
-	type $mol_page__title_hyoo_about_12 = $mol_type_enforce<
+	type $mol_page__title_hyoo_about_13 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_page['title'] >
 	>
-	type $mol_page__tools_hyoo_about_13 = $mol_type_enforce<
+	type $mol_page__tools_hyoo_about_14 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_page['tools'] >
 	>
-	type $mol_page__body_hyoo_about_14 = $mol_type_enforce<
+	type $mol_page__body_hyoo_about_15 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_page['body'] >

@@ -10039,6 +10039,7 @@ var $;
 	($.$hyoo_about) = class $hyoo_about extends ($.$mol_view) {
 		Sources(){
 			const obj = new this.$.$mol_link_source();
+			(obj.uri) = () => ("https://github.com/hyoo-ru/about.hyoo.ru");
 			return obj;
 		}
 		text1(){
