@@ -3405,6 +3405,153 @@ var $;
 })($ || ($ = {}));
 
 ;
+"use strict";
+
+;
+"use strict";
+
+;
+"use strict";
+
+;
+"use strict";
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $mol_style_sheet(Component, config0) {
+        let rules = [];
+        const block = $mol_dom_qname($mol_ambient({}).$mol_func_name(Component));
+        const kebab = (name) => name.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase());
+        const make_class = (prefix, path, config) => {
+            const props = [];
+            const selector = (prefix, path) => {
+                if (path.length === 0)
+                    return prefix || `[${block}]`;
+                let res = `[${block}_${path.join('_')}]`;
+                if (prefix)
+                    res = prefix + ' :where(' + res + ')';
+                return res;
+            };
+            for (const key of Object.keys(config).reverse()) {
+                if (/^(--)?[a-z]/.test(key)) {
+                    const addProp = (keys, val) => {
+                        if (Array.isArray(val)) {
+                            if (val[0] && [Array, Object].includes(val[0].constructor)) {
+                                val = val.map(v => {
+                                    return Object.entries(v).map(([n, a]) => {
+                                        if (a === true)
+                                            return kebab(n);
+                                        if (a === false)
+                                            return null;
+                                        return String(a);
+                                    }).filter(Boolean).join(' ');
+                                }).join(',');
+                            }
+                            else {
+                                val = val.join(' ');
+                            }
+                            props.push(`\t${keys.join('-')}: ${val};\n`);
+                        }
+                        else if (val.constructor === Object) {
+                            for (let suffix of Object.keys(val).reverse()) {
+                                addProp([...keys, kebab(suffix)], val[suffix]);
+                            }
+                        }
+                        else {
+                            props.push(`\t${keys.join('-')}: ${val};\n`);
+                        }
+                    };
+                    addProp([kebab(key)], config[key]);
+                }
+                else if (/^[A-Z]/.test(key)) {
+                    make_class(prefix, [...path, key.toLowerCase()], config[key]);
+                }
+                else if (key[0] === '$') {
+                    make_class(selector(prefix, path) + ' :where([' + $mol_dom_qname(key) + '])', [], config[key]);
+                }
+                else if (key === '>') {
+                    const types = config[key];
+                    for (let type of Object.keys(types).reverse()) {
+                        make_class(selector(prefix, path) + ' > :where([' + $mol_dom_qname(type) + '])', [], types[type]);
+                    }
+                }
+                else if (key === '@') {
+                    const attrs = config[key];
+                    for (let name of Object.keys(attrs).reverse()) {
+                        for (let val in attrs[name]) {
+                            make_class(selector(prefix, path) + ':where([' + name + '=' + JSON.stringify(val) + '])', [], attrs[name][val]);
+                        }
+                    }
+                }
+                else if (key === '@media' || key === '@container' || key === '@supports') {
+                    const media = config[key];
+                    for (let query of Object.keys(media).reverse()) {
+                        rules.push('}\n');
+                        make_class(prefix, path, media[query]);
+                        rules.push(`${key} ${query} {\n`);
+                    }
+                }
+                else if (key === '@starting-style') {
+                    const styles = config[key];
+                    rules.push('}\n');
+                    make_class(prefix, path, styles);
+                    rules.push(`${key} {\n`);
+                }
+                else if (key[0] === '[' && key[key.length - 1] === ']') {
+                    const attr = key.slice(1, -1);
+                    const vals = config[key];
+                    for (let val of Object.keys(vals).reverse()) {
+                        make_class(selector(prefix, path) + ':where([' + attr + '=' + JSON.stringify(val) + '])', [], vals[val]);
+                    }
+                }
+                else {
+                    make_class(selector(prefix, path) + key, [], config[key]);
+                }
+            }
+            if (props.length) {
+                rules.push(`${selector(prefix, path)} {\n${props.reverse().join('')}}\n`);
+            }
+        };
+        make_class('', [], config0);
+        return rules.reverse().join('');
+    }
+    $.$mol_style_sheet = $mol_style_sheet;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Plugin is component without its own DOM element, but instead uses the owner DOM element */
+    class $mol_plugin extends $mol_view {
+        dom_node_external(next) {
+            return next ?? $mol_owning_get(this).host.dom_node();
+        }
+        render() {
+            this.dom_node_actual();
+        }
+    }
+    $.$mol_plugin = $mol_plugin;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * CSS in TS.
+     * Statically typed CSS style sheets. Following samples show which CSS code are generated from TS code.
+     * @see https://mol.hyoo.ru/#!section=docs/=xwq9q5_f966fg
+     */
+    function $mol_style_define(Component, config) {
+        return $mol_style_attach(Component.name, $mol_style_sheet(Component, config));
+    }
+    $.$mol_style_define = $mol_style_define;
+})($ || ($ = {}));
+
+;
 	($.$mol_link) = class $mol_link extends ($.$mol_view) {
 		uri_toggle(){
 			return "";
@@ -3711,137 +3858,6 @@ var $;
         return res;
     }
     $.$mol_dom_safe = $mol_dom_safe;
-})($ || ($ = {}));
-
-;
-"use strict";
-
-;
-"use strict";
-
-;
-"use strict";
-
-;
-"use strict";
-
-;
-"use strict";
-var $;
-(function ($) {
-    function $mol_style_sheet(Component, config0) {
-        let rules = [];
-        const block = $mol_dom_qname($mol_ambient({}).$mol_func_name(Component));
-        const kebab = (name) => name.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase());
-        const make_class = (prefix, path, config) => {
-            const props = [];
-            const selector = (prefix, path) => {
-                if (path.length === 0)
-                    return prefix || `[${block}]`;
-                let res = `[${block}_${path.join('_')}]`;
-                if (prefix)
-                    res = prefix + ' :where(' + res + ')';
-                return res;
-            };
-            for (const key of Object.keys(config).reverse()) {
-                if (/^(--)?[a-z]/.test(key)) {
-                    const addProp = (keys, val) => {
-                        if (Array.isArray(val)) {
-                            if (val[0] && [Array, Object].includes(val[0].constructor)) {
-                                val = val.map(v => {
-                                    return Object.entries(v).map(([n, a]) => {
-                                        if (a === true)
-                                            return kebab(n);
-                                        if (a === false)
-                                            return null;
-                                        return String(a);
-                                    }).filter(Boolean).join(' ');
-                                }).join(',');
-                            }
-                            else {
-                                val = val.join(' ');
-                            }
-                            props.push(`\t${keys.join('-')}: ${val};\n`);
-                        }
-                        else if (val.constructor === Object) {
-                            for (let suffix of Object.keys(val).reverse()) {
-                                addProp([...keys, kebab(suffix)], val[suffix]);
-                            }
-                        }
-                        else {
-                            props.push(`\t${keys.join('-')}: ${val};\n`);
-                        }
-                    };
-                    addProp([kebab(key)], config[key]);
-                }
-                else if (/^[A-Z]/.test(key)) {
-                    make_class(prefix, [...path, key.toLowerCase()], config[key]);
-                }
-                else if (key[0] === '$') {
-                    make_class(selector(prefix, path) + ' :where([' + $mol_dom_qname(key) + '])', [], config[key]);
-                }
-                else if (key === '>') {
-                    const types = config[key];
-                    for (let type of Object.keys(types).reverse()) {
-                        make_class(selector(prefix, path) + ' > :where([' + $mol_dom_qname(type) + '])', [], types[type]);
-                    }
-                }
-                else if (key === '@') {
-                    const attrs = config[key];
-                    for (let name of Object.keys(attrs).reverse()) {
-                        for (let val in attrs[name]) {
-                            make_class(selector(prefix, path) + ':where([' + name + '=' + JSON.stringify(val) + '])', [], attrs[name][val]);
-                        }
-                    }
-                }
-                else if (key === '@media' || key === '@container' || key === '@supports') {
-                    const media = config[key];
-                    for (let query of Object.keys(media).reverse()) {
-                        rules.push('}\n');
-                        make_class(prefix, path, media[query]);
-                        rules.push(`${key} ${query} {\n`);
-                    }
-                }
-                else if (key === '@starting-style') {
-                    const styles = config[key];
-                    rules.push('}\n');
-                    make_class(prefix, path, styles);
-                    rules.push(`${key} {\n`);
-                }
-                else if (key[0] === '[' && key[key.length - 1] === ']') {
-                    const attr = key.slice(1, -1);
-                    const vals = config[key];
-                    for (let val of Object.keys(vals).reverse()) {
-                        make_class(selector(prefix, path) + ':where([' + attr + '=' + JSON.stringify(val) + '])', [], vals[val]);
-                    }
-                }
-                else {
-                    make_class(selector(prefix, path) + key, [], config[key]);
-                }
-            }
-            if (props.length) {
-                rules.push(`${selector(prefix, path)} {\n${props.reverse().join('')}}\n`);
-            }
-        };
-        make_class('', [], config0);
-        return rules.reverse().join('');
-    }
-    $.$mol_style_sheet = $mol_style_sheet;
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    /**
-     * CSS in TS.
-     * Statically typed CSS style sheets. Following samples show which CSS code are generated from TS code.
-     * @see https://mol.hyoo.ru/#!section=docs/=xwq9q5_f966fg
-     */
-    function $mol_style_define(Component, config) {
-        return $mol_style_attach(Component.name, $mol_style_sheet(Component, config));
-    }
-    $.$mol_style_define = $mol_style_define;
 })($ || ($ = {}));
 
 ;
@@ -9980,22 +9996,6 @@ var $;
 })($ || ($ = {}));
 
 ;
-"use strict";
-var $;
-(function ($) {
-    /** Plugin is component without its own DOM element, but instead uses the owner DOM element */
-    class $mol_plugin extends $mol_view {
-        dom_node_external(next) {
-            return next ?? $mol_owning_get(this).host.dom_node();
-        }
-        render() {
-            this.dom_node_actual();
-        }
-    }
-    $.$mol_plugin = $mol_plugin;
-})($ || ($ = {}));
-
-;
 	($.$mol_text_list) = class $mol_text_list extends ($.$mol_text) {
 		type(){
 			return "";
@@ -10256,6 +10256,17 @@ var $node = $node || {} ; $node[ "/hyoo/about/hyoo.svg" ] = "data:image/svg+xml;
 
 ;
 var $node = $node || {} ; $node[ "/hyoo/about/logo2.svg" ] = "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjxzdmcKICAgdmVyc2lvbj0iMS4xIgogICB3aWR0aD0iMjIwcHgiCiAgIGhlaWdodD0iMzAwcHgiCiAgIHZpZXdCb3g9Ii0wLjUgLTAuNSAyMjAgMzAwIgogICBpZD0ic3ZnMzYiCiAgIHNvZGlwb2RpOmRvY25hbWU9ImxvZ28yLnN2ZyIKICAgaW5rc2NhcGU6dmVyc2lvbj0iMS4xLjIgKDBhMDBjZjUzMzksIDIwMjItMDItMDQsIGN1c3RvbSkiCiAgIHhtbG5zOmlua3NjYXBlPSJodHRwOi8vd3d3Lmlua3NjYXBlLm9yZy9uYW1lc3BhY2VzL2lua3NjYXBlIgogICB4bWxuczpzb2RpcG9kaT0iaHR0cDovL3NvZGlwb2RpLnNvdXJjZWZvcmdlLm5ldC9EVEQvc29kaXBvZGktMC5kdGQiCiAgIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICAgeG1sbnM6c3ZnPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHNvZGlwb2RpOm5hbWVkdmlldwogICAgIGlkPSJuYW1lZHZpZXczOCIKICAgICBwYWdlY29sb3I9IiNmZmZmZmYiCiAgICAgYm9yZGVyY29sb3I9IiM2NjY2NjYiCiAgICAgYm9yZGVyb3BhY2l0eT0iMS4wIgogICAgIGlua3NjYXBlOnBhZ2VzaGFkb3c9IjIiCiAgICAgaW5rc2NhcGU6cGFnZW9wYWNpdHk9IjAuMCIKICAgICBpbmtzY2FwZTpwYWdlY2hlY2tlcmJvYXJkPSIwIgogICAgIHNob3dncmlkPSJmYWxzZSIKICAgICBpbmtzY2FwZTp6b29tPSIyLjI3MzMzMzMiCiAgICAgaW5rc2NhcGU6Y3g9IjEwOS43NTA3MyIKICAgICBpbmtzY2FwZTpjeT0iMTUwIgogICAgIGlua3NjYXBlOndpbmRvdy13aWR0aD0iODA2IgogICAgIGlua3NjYXBlOndpbmRvdy1oZWlnaHQ9Ijg2NCIKICAgICBpbmtzY2FwZTp3aW5kb3cteD0iMCIKICAgICBpbmtzY2FwZTp3aW5kb3cteT0iMCIKICAgICBpbmtzY2FwZTp3aW5kb3ctbWF4aW1pemVkPSIxIgogICAgIGlua3NjYXBlOmN1cnJlbnQtbGF5ZXI9InN2ZzM2IiAvPgogIDxkZWZzCiAgICAgaWQ9ImRlZnMyIiAvPgogIDxnCiAgICAgaWQ9ImczNCI+CiAgICA8ZWxsaXBzZQogICAgICAgY3g9IjE5MCIKICAgICAgIGN5PSI5MCIKICAgICAgIHJ4PSIyMCIKICAgICAgIHJ5PSIyMCIKICAgICAgIGZpbGw9IiNkYWU4ZmMiCiAgICAgICBzdHJva2U9IiM2YzhlYmYiCiAgICAgICBzdHJva2Utd2lkdGg9IjIwIgogICAgICAgcG9pbnRlci1ldmVudHM9ImFsbCIKICAgICAgIGlkPSJlbGxpcHNlNCIgLz4KICAgIDxwYXRoCiAgICAgICBkPSJNIDQ2IDEwMiBMIDk0IDEzOCIKICAgICAgIGZpbGw9Im5vbmUiCiAgICAgICBzdHJva2U9IiM2YzhlYmYiCiAgICAgICBzdHJva2Utd2lkdGg9IjIwIgogICAgICAgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIgogICAgICAgcG9pbnRlci1ldmVudHM9InN0cm9rZSIKICAgICAgIGlkPSJwYXRoNiIgLz4KICAgIDxwYXRoCiAgICAgICBkPSJNIDQ2IDc4IEwgOTQgNDIiCiAgICAgICBmaWxsPSJub25lIgogICAgICAgc3Ryb2tlPSIjNmM4ZWJmIgogICAgICAgc3Ryb2tlLXdpZHRoPSIyMCIKICAgICAgIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIKICAgICAgIHBvaW50ZXItZXZlbnRzPSJzdHJva2UiCiAgICAgICBpZD0icGF0aDgiIC8+CiAgICA8ZWxsaXBzZQogICAgICAgY3g9IjMwIgogICAgICAgY3k9IjkwIgogICAgICAgcng9IjIwIgogICAgICAgcnk9IjIwIgogICAgICAgZmlsbD0iI2RhZThmYyIKICAgICAgIHN0cm9rZT0iIzZjOGViZiIKICAgICAgIHN0cm9rZS13aWR0aD0iMjAiCiAgICAgICBwb2ludGVyLWV2ZW50cz0iYWxsIgogICAgICAgaWQ9ImVsbGlwc2UxMCIgLz4KICAgIDxwYXRoCiAgICAgICBkPSJNIDEyNiA0MiBMIDE3NCA3OCIKICAgICAgIGZpbGw9Im5vbmUiCiAgICAgICBzdHJva2U9IiM2YzhlYmYiCiAgICAgICBzdHJva2Utd2lkdGg9IjIwIgogICAgICAgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIgogICAgICAgcG9pbnRlci1ldmVudHM9InN0cm9rZSIKICAgICAgIGlkPSJwYXRoMTIiIC8+CiAgICA8cGF0aAogICAgICAgZD0iTSAxMTAgNTAgTCAxMTAgMTMwIgogICAgICAgZmlsbD0ibm9uZSIKICAgICAgIHN0cm9rZT0iIzk2NzNhNiIKICAgICAgIHN0cm9rZS13aWR0aD0iMjAiCiAgICAgICBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiCiAgICAgICBwb2ludGVyLWV2ZW50cz0ic3Ryb2tlIgogICAgICAgaWQ9InBhdGgxNCIgLz4KICAgIDxlbGxpcHNlCiAgICAgICBjeD0iMTEwIgogICAgICAgY3k9IjMwIgogICAgICAgcng9IjIwIgogICAgICAgcnk9IjIwIgogICAgICAgZmlsbD0iI2RhZThmYyIKICAgICAgIHN0cm9rZT0iIzZjOGViZiIKICAgICAgIHN0cm9rZS13aWR0aD0iMjAiCiAgICAgICBwb2ludGVyLWV2ZW50cz0iYWxsIgogICAgICAgaWQ9ImVsbGlwc2UxNiIgLz4KICAgIDxwYXRoCiAgICAgICBkPSJNIDEyNiAxNjIgTCAxNzQgMTk4IgogICAgICAgZmlsbD0ibm9uZSIKICAgICAgIHN0cm9rZT0iIzZjOGViZiIKICAgICAgIHN0cm9rZS13aWR0aD0iMjAiCiAgICAgICBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiCiAgICAgICBwb2ludGVyLWV2ZW50cz0ic3Ryb2tlIgogICAgICAgaWQ9InBhdGgxOCIgLz4KICAgIDxwYXRoCiAgICAgICBkPSJNIDExMCAxNzAgTCAxMTAgMjUwIgogICAgICAgZmlsbD0ibm9uZSIKICAgICAgIHN0cm9rZT0iIzk2NzNhNiIKICAgICAgIHN0cm9rZS13aWR0aD0iMjAiCiAgICAgICBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiCiAgICAgICBwb2ludGVyLWV2ZW50cz0ic3Ryb2tlIgogICAgICAgaWQ9InBhdGgyMCIgLz4KICAgIDxlbGxpcHNlCiAgICAgICBjeD0iMTEwIgogICAgICAgY3k9IjE1MCIKICAgICAgIHJ4PSIyMCIKICAgICAgIHJ5PSIyMCIKICAgICAgIGZpbGw9IiNkYWU4ZmMiCiAgICAgICBzdHJva2U9IiM2YzhlYmYiCiAgICAgICBzdHJva2Utd2lkdGg9IjIwIgogICAgICAgcG9pbnRlci1ldmVudHM9ImFsbCIKICAgICAgIGlkPSJlbGxpcHNlMjIiIC8+CiAgICA8cGF0aAogICAgICAgZD0iTSAxNzQgMjIyIEwgMTI2IDI1OCIKICAgICAgIGZpbGw9Im5vbmUiCiAgICAgICBzdHJva2U9IiM2YzhlYmYiCiAgICAgICBzdHJva2Utd2lkdGg9IjIwIgogICAgICAgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIgogICAgICAgcG9pbnRlci1ldmVudHM9InN0cm9rZSIKICAgICAgIGlkPSJwYXRoMjQiIC8+CiAgICA8ZWxsaXBzZQogICAgICAgY3g9IjE5MCIKICAgICAgIGN5PSIyMTAiCiAgICAgICByeD0iMjAiCiAgICAgICByeT0iMjAiCiAgICAgICBmaWxsPSIjZGFlOGZjIgogICAgICAgc3Ryb2tlPSIjNmM4ZWJmIgogICAgICAgc3Ryb2tlLXdpZHRoPSIyMCIKICAgICAgIHBvaW50ZXItZXZlbnRzPSJhbGwiCiAgICAgICBpZD0iZWxsaXBzZTI2IiAvPgogICAgPHBhdGgKICAgICAgIGQ9Ik0gOTQgMjU4IEwgNDYgMjIyIgogICAgICAgZmlsbD0ibm9uZSIKICAgICAgIHN0cm9rZT0iIzZjOGViZiIKICAgICAgIHN0cm9rZS13aWR0aD0iMjAiCiAgICAgICBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiCiAgICAgICBwb2ludGVyLWV2ZW50cz0ic3Ryb2tlIgogICAgICAgaWQ9InBhdGgyOCIgLz4KICAgIDxlbGxpcHNlCiAgICAgICBjeD0iMTEwIgogICAgICAgY3k9IjI3MCIKICAgICAgIHJ4PSIyMCIKICAgICAgIHJ5PSIyMCIKICAgICAgIGZpbGw9IiNkYWU4ZmMiCiAgICAgICBzdHJva2U9IiM2YzhlYmYiCiAgICAgICBzdHJva2Utd2lkdGg9IjIwIgogICAgICAgcG9pbnRlci1ldmVudHM9ImFsbCIKICAgICAgIGlkPSJlbGxpcHNlMzAiIC8+CiAgICA8ZWxsaXBzZQogICAgICAgY3g9IjMwIgogICAgICAgY3k9IjIxMCIKICAgICAgIHJ4PSIyMCIKICAgICAgIHJ5PSIyMCIKICAgICAgIGZpbGw9IiNkYWU4ZmMiCiAgICAgICBzdHJva2U9IiM2YzhlYmYiCiAgICAgICBzdHJva2Utd2lkdGg9IjIwIgogICAgICAgcG9pbnRlci1ldmVudHM9ImFsbCIKICAgICAgIGlkPSJlbGxpcHNlMzIiIC8+CiAgPC9nPgo8L3N2Zz4K"
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_define($hyoo_about, {
+        Page: {
+            margin: [0, 'auto'],
+        },
+    });
+})($ || ($ = {}));
 
 ;
 "use strict";
